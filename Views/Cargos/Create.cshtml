@@ -1,0 +1,66 @@
+﻿@model CMSproject1.Models.Cargo
+
+@{
+    ViewData["Title"] = "Create";
+}
+
+<h1>Create</h1>
+
+<h4>Cargo</h4>
+<hr />
+<div class="row">
+    <div class="col-md-4">
+        <form asp-action="Create">
+            <div asp-validation-summary="ModelOnly" class="text-danger"></div>
+            <div class="form-group">
+                <label asp-for="SourceLocation" class="control-label"></label>
+                @* <input asp-for="SourceLocation" class="form-control" /> *@
+                <select asp-for="SourceLocation" class="form-control">
+                    <option value="">Select Source Location</option>
+                    <option value="Mumbai">Mumbai</option>
+                    <option value="Delhi">Delhi</option>
+                    <option value="Bangalore">Bangalore</option>
+                    <option value="Kolkata">Kolkata</option>
+                    <option value="Chennai">Chennai</option>
+                </select>
+                <span asp-validation-for="SourceLocation" class="text-danger"></span>
+            </div>
+            <div class="form-group">
+                <label asp-for="DestinationLocation" class="control-label"></label>
+                @* <input asp-for="DestinationLocation" class="form-control" /> *@
+                <select asp-for="DestinationLocation" class="form-control">
+                    <option value="">Select Destination Location</option>
+                    <option value="Mumbai">Mumbai</option>
+                    <option value="Delhi">Delhi</option>
+                    <option value="Bangalore">Bangalore</option>
+                    <option value="Kolkata">Kolkata</option>
+                    <option value="Chennai">Chennai</option>
+                </select>
+                <span asp-validation-for="DestinationLocation" class="text-danger"></span>
+            </div>
+            <div class="form-group">
+                <label asp-for="CargoType" class="control-label"></label>
+                @* <input asp-for="CargoType" class="form-control" /> *@
+                <select asp-for="CargoType" class="form-control">
+                    <option value="">Select type</option>
+                    <option value="General">General</option>
+                    <option value="Perishable Goods"> Perishable Goods</option>
+                    <option value="Fragile">Fragile</option>
+                </select>
+                <span asp-validation-for="CargoType" class="text-danger"></span>
+            </div>
+            
+            <div class="form-group">
+                <input type="submit" value="Add To Cargo" class="btn btn-primary"  />
+            </div>
+        </form>
+    </div>
+</div>
+
+<div>
+    <a asp-action="Index">Back to List</a>
+</div>
+
+@section Scripts {
+    @{await Html.RenderPartialAsync("_ValidationScriptsPartial");}
+}

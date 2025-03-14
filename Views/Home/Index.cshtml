@@ -1,0 +1,276 @@
+﻿@*
+@{ 
+     ViewData["Title"] = "Home Page"; 
+} 
+<style>
+
+    /* Main Page Styling */
+
+    .container-home {
+        background-color: #A2BFFE; /* Light pastel background */
+
+        padding: 50px 20px;
+        border-radius: 12px;
+    }
+
+    /* Section Styling */
+
+    .info-section {
+        background-color: white; /* Pastel blue */
+
+        color: black;
+        padding: 30px;
+        border-radius: 10px;
+        text-align: center;
+        transition: transform 0.3s ease-in-out, box-shadow 0.3s ease-in-out;
+    }
+
+        /* Hover effect */
+
+        .info-section:hover {
+            transform: scale(1.03);
+            box-shadow: 4px 4px 20px rgba(0, 0, 0, 0.2);
+        }
+
+    /* Spacing */
+
+    .info-container {
+        display: flex;
+        justify-content: center;
+        gap: 20px;
+        flex-wrap: wrap;
+        margin-top: 20px;
+    }
+
+    .info-box {
+        flex: 1;
+        min-width: 300px;
+        padding: 20px;
+        background: white;
+        border-radius: 10px;
+        box-shadow: 2px 2px 10px rgba(0, 0, 0, 0.1);
+        text-align: center;
+        transition: transform 0.3s ease-in-out;
+    }
+
+        .info-box:hover {
+            transform: scale(1.05);
+        }
+
+        /* Heading Styling */
+        .info-box p {
+            color: black;
+            font-size: 16px;
+        }
+
+        .info-box h2, .info-box h3 {
+            color: black;
+        }
+
+    /* Contact Details */
+
+    .contact p {
+        margin: 0;
+        font-size: 16px;
+    }
+</style>
+
+<div class="container container-home">
+    <div class="info-section">
+        <h2>Welcome</h2>
+        <p>Your one-stop solution for efficient cargo management, real-time tracking, and seamless logistics.</p>
+    </div>
+
+    <div class="info-container">
+        <!-- About Us Section -->
+        <div class="info-box">
+            <h3>About Us</h3>
+            <p>We specialize in simplifying logistics by providing innovative cargo tracking and automation solutions.</p>
+        </div>
+
+        <!-- Contact Us Section -->
+        <div class="info-box contact">
+            <h3>Contact Us</h3>
+            <p>📍 Location: Cargo Hub, City Center</p>
+            <p>📧 Email: support@cargomanager.com</p>
+            <p>📞 Phone: +1 234 567 890</p>
+        </div>
+    </div>
+</div>
+*@
+
+@{
+    ViewData["Title"] = "Home Page";
+}
+
+<style>
+
+    /* Main Page Styling */
+
+    .container-home {
+        background-color: #A2BFFE; /* Light pastel background */
+
+        padding: 50px 20px;
+        border-radius: 12px;
+    }
+
+    /* Section Styling */
+
+    .info-section {
+        background-color: white; /* Pastel blue */
+
+        color: black;
+        padding: 30px;
+        border-radius: 10px;
+        text-align: center;
+        transition: transform 0.3s ease-in-out, box-shadow 0.3s ease-in-out;
+    }
+
+        /* Hover effect */
+
+        .info-section:hover {
+            transform: scale(1.03);
+            box-shadow: 4px 4px 20px rgba(0, 0, 0, 0.2);
+        }
+
+    /* Spacing */
+
+    .info-container {
+        display: flex;
+        justify-content: center;
+        gap: 20px;
+        flex-wrap: wrap;
+        margin-top: 20px;
+    }
+
+    .info-box {
+        flex: 1;
+        min-width: 300px;
+        padding: 20px;
+        background: white;
+        border-radius: 10px;
+        box-shadow: 2px 2px 10px rgba(0, 0, 0, 0.1);
+        text-align: center;
+        transition: transform 0.3s ease-in-out;
+    }
+
+        .info-box:hover {
+            transform: scale(1.05);
+        }
+
+        /* Heading Styling */
+        .info-box p {
+            color: black;
+            font-size: 16px;
+        }
+
+        .info-box h2, .info-box h3 {
+            color: black;
+        }
+
+    /* Contact Details */
+
+    .contact p {
+        margin: 0;
+        font-size: 16px;
+    }
+</style>
+<!-- Search Bar -->
+
+<style>
+    .search-container {
+        display: flex;
+        justify-content: center;
+        margin-bottom: 20px;
+    }
+
+    .search-form {
+        display: flex;
+        width: 100%;
+        max-width: 600px; /* Adjust width as needed */
+        background: white;
+        border-radius: 8px;
+        padding: 5px;
+        box-shadow: 2px 2px 10px rgba(0, 0, 0, 0.1);
+    }
+
+    .search-input {
+        flex: 1;
+        border: none;
+        outline: none;
+        padding: 10px;
+        font-size: 16px;
+        border-radius: 8px 0 0 8px;
+    }
+
+    .search-select {
+        border: none;
+        padding: 10px;
+        font-size: 16px;
+        border-left: 1px solid #ccc;
+        border-radius: 0;
+    }
+
+    .search-btn {
+        background: #004080;
+        color: white;
+        border: none;
+        padding: 10px 15px;
+        font-size: 18px;
+        border-radius: 0 8px 8px 0;
+        cursor: pointer;
+        transition: 0.3s;
+    }
+
+        .search-btn:hover {
+            background: #002F6C;
+        }
+</style>
+@if (User.Identity.IsAuthenticated)
+{
+    <div class="search-container">
+        <form asp-action="Search" asp-controller="Products" method="get" class="search-form">
+            <input type="text" name="searchQuery" class="search-input" placeholder="Enter search term..." required />
+
+            <select name="searchProperty" class="search-select" required>
+                <option value="ProductName">Product Name</option>
+                <option value="ProductType">Product Type</option>
+                <option value="Price">Price</option>
+                <option value="CreatedAt">Created Date</option>
+            </select>
+
+            <button type="submit" class="search-btn">
+                🔍
+            </button>
+        </form>
+    </div>
+}
+
+<div class="container container-home">
+    <div class="info-section">
+        <h2>Welcome</h2>
+        <p>Your one-stop solution for efficient cargo management, real-time tracking, and seamless logistics.</p>
+    </div>
+
+    <div class="info-container">
+        <!-- About Us Section -->
+        <div class="info-box">
+            <h3>About Us</h3>
+            <p>We specialize in simplifying logistics by providing innovative cargo tracking and automation solutions.</p>
+        </div>
+
+        <!-- Contact Us Section -->
+        <div class="info-box contact">
+            <h3>Contact Us</h3>
+            <p>📍 Location: Cargo Hub, City Center</p>
+            <p>📧 Email: support@cargomanager.com</p>
+            <p>📞 Phone: +1 234 567 890</p>
+        </div>
+    </div>
+</div>
+
+<div class="text-center">
+    <h1 class="display-4" style="color: #003366; font-weight: bold;">Welcome</h1>
+    <h1 class="display-4" style="color: #003366; font-weight: bold;">Cargo Manager System</h1>
+    <p>Learn about <a href="https://docs.microsoft.com/aspnet/core" style="color: white;">building Web apps with ASP.NET Core</a>.</p>
+</div>

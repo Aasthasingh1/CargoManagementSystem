@@ -1,0 +1,82 @@
+﻿@model CMSproject1.Models.Cargo
+
+@{
+    ViewData["Title"] = "Details";
+}
+
+<h1>Details</h1>
+
+<div>
+    <h4>Cargo</h4>
+    <hr />
+    <dl class="row">
+        <dt class = "col-sm-2">
+            @Html.DisplayNameFor(model => model.SourceLocation)
+        </dt>
+        <dd class = "col-sm-10">
+            @Html.DisplayFor(model => model.SourceLocation)
+        </dd>
+        <dt class = "col-sm-2">
+            @Html.DisplayNameFor(model => model.DestinationLocation)
+        </dt>
+        <dd class = "col-sm-10">
+            @Html.DisplayFor(model => model.DestinationLocation)
+        </dd>
+        <dt class = "col-sm-2">
+            @Html.DisplayNameFor(model => model.CargoType)
+        </dt>
+        <dd class = "col-sm-10">
+            @Html.DisplayFor(model => model.CargoType)
+        </dd>
+        <dt class = "col-sm-2">
+            @Html.DisplayNameFor(model => model.BookingStatus)
+        </dt>
+        <dd class = "col-sm-10">
+            @Html.DisplayFor(model => model.BookingStatus)
+        </dd>
+        <dt class = "col-sm-2">
+            @Html.DisplayNameFor(model => model.BookingDate)
+        </dt>
+        <dd class = "col-sm-10">
+            @Html.DisplayFor(model => model.BookingDate)
+        </dd>
+        <dt class = "col-sm-2">
+            @Html.DisplayNameFor(model => model.EstimatedArrival)
+        </dt>
+        <dd class = "col-sm-10">
+            @Html.DisplayFor(model => model.EstimatedArrival)
+        </dd>
+    </dl>
+</div>
+
+
+<table class="table table-bordered shadow-sm" style="background-color: white; color: #002F6C; border-color: #A2BFFE;">
+    <thead style="background-color: #002F6C; color: white;">
+        <tr>
+            <th>@Html.DisplayNameFor(model => model.CargoDetails.FirstOrDefault().ProductId)</th>
+            <th>@Html.DisplayNameFor(model => model.CargoDetails.FirstOrDefault().Product.ProductName)</th>
+            <th>@Html.DisplayNameFor(model => model.CargoDetails.FirstOrDefault().Product.Price)</th>
+            <th>@Html.DisplayNameFor(model => model.CargoDetails.FirstOrDefault().Quantity)</th>
+            <th>Total</th>
+        </tr>
+    </thead>
+    <tbody>
+        @foreach (var item in Model.CargoDetails)
+        {
+            <tr>
+                <td>@Html.DisplayFor(modelItem => item.ProductId)</td>
+                <td>@Html.DisplayFor(modelItem => item.Product.ProductName)</td>
+                <td>@Html.DisplayFor(modelItem => item.Product.Price)</td>
+                <td>@Html.DisplayFor(modelItem => item.Quantity)</td>
+                <td>@string.Format("{0:C}", item.Product.Price * item.Quantity)</td>
+            </tr>
+        }
+    </tbody>
+</table>
+<div class="mt-4">
+    @if (User.IsInRole("Admin") && (Model.BookingStatus == "Booked" || Model.BookingStatus == "In Transit"))
+    {
+        <a asp-action="Edit" asp-route-id="@Model?.CargoId">Edit</a>
+    }
+    <a asp-action="Index">Back to List</a>
+</div>

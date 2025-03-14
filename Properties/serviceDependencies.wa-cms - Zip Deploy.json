@@ -1,0 +1,19 @@
+{
+  "dependencies": {
+    "mssql1": {
+      "serviceConnectorResourceId": "/subscriptions/[parameters('subscriptionId')]/resourceGroups/[parameters('serviceConnectorResourceGroupName')]/providers/Microsoft.Web/sites/wa-cms/providers/Microsoft.ServiceLinker/linkers/ConnectionStringsDefaultConnection_B12A6828DB",
+      "secretStore": "AzureAppSettings",
+      "resourceId": "/subscriptions/[parameters('subscriptionId')]/resourceGroups/[parameters('resourceGroupName')]/providers/Microsoft.Sql/servers/dscms123/databases/CMStables",
+      "type": "mssql.azure",
+      "connectionId": "ConnectionStrings:DefaultConnection"
+    },
+    "storage1": {
+      "serviceConnectorResourceId": "/subscriptions/[parameters('subscriptionId')]/resourceGroups/[parameters('serviceConnectorResourceGroupName')]/providers/Microsoft.Web/sites/wa-cms/providers/Microsoft.ServiceLinker/linkers/ConnectionStringsAzureBlobStorage1_6D2B78A876, /subscriptions/b47f4077-3475-460b-a479-6a316b06e920/resourceGroups/rg-sprint/providers/Microsoft.Web/sites/wa-cms/providers/Microsoft.ServiceLinker/linkers/ConnectionStringsAzureBlobStorage1_0860630462",
+      "secretStore": "AzureAppSettings",
+      "resourceId": "/subscriptions/[parameters('subscriptionId')]/resourceGroups/[parameters('resourceGroupName')]/providers/Microsoft.Storage/storageAccounts/sacms123",
+      "type": "storage.azure",
+      "connectionId": "ConnectionStrings:AzureBlobStorage1",
+      "dynamicId": null
+    }
+  }
+}

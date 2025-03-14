@@ -1,0 +1,86 @@
+﻿@model IEnumerable<CMSproject1.Models.Cargo>
+
+@{
+    ViewData["Title"] = "Index";
+}
+
+<h1>Index</h1>
+
+<table class="table">
+    <thead>
+        <tr>
+            <th>
+                @Html.DisplayNameFor(model => model.CustomerId)
+            </th>
+            <th>
+                @Html.DisplayNameFor(model => model.SourceLocation)
+            </th>
+            <th>
+                @Html.DisplayNameFor(model => model.DestinationLocation)
+            </th>
+            <th>
+                @Html.DisplayNameFor(model => model.CargoType)
+            </th>
+            <th>
+                @Html.DisplayNameFor(model => model.BookingStatus)
+            </th>
+            <th>
+                @Html.DisplayNameFor(model => model.BookingDate)
+            </th>
+            <th>
+                @Html.DisplayNameFor(model => model.EstimatedArrival)
+            </th>
+            <th></th>
+        </tr>
+    </thead>
+    <tbody>
+@foreach (var item in Model) {
+        <tr>
+            <td>
+                @Html.DisplayFor(modelItem => item.CustomerId)
+            </td>
+            <td>
+                @Html.DisplayFor(modelItem => item.SourceLocation)
+            </td>
+            <td>
+                @Html.DisplayFor(modelItem => item.DestinationLocation)
+            </td>
+            <td>
+                @Html.DisplayFor(modelItem => item.CargoType)
+            </td>
+            <td>
+                @Html.DisplayFor(modelItem => item.BookingStatus)
+            </td>
+            <td>
+                @Html.DisplayFor(modelItem => item.BookingDate)
+            </td>
+            <td>
+                @Html.DisplayFor(modelItem => item.EstimatedArrival)
+            </td>
+            <td>
+                @* <a asp-action="Edit" asp-route-id="@item.CargoId">Edit</a> | *@
+                <a asp-action="Details" asp-route-id="@item.CargoId">Details</a> |
+                @* <a asp-action="Delete" asp-route-id="@item.CargoId">Delete</a> *@
+                    @if (User.IsInRole("Admin") || User.IsInRole("Employee"))
+                    {
+                        if (item.BookingStatus == "Booked")
+                        {
+                            <a class="btn action-btn" asp-action="Delete" asp-route-id="@item.CargoId">Mark as In Transit</a>
+                        }
+                        else if (item.BookingStatus == "In Transit")
+                        {
+                            <a class="btn action-btn" asp-action="Delete" asp-route-id="@item.CargoId">Mark as Delivered</a>
+                        }
+                    }
+                    else if (User.IsInRole("Customer"))
+                    {
+                        if (item.BookingStatus != "Cancelled" && item.BookingStatus != "In Transit" && item.BookingStatus != "Delivered")
+                        {
+                            <a class="btn cancel-btn" asp-action="Delete" asp-route-id="@item.CargoId">Cancel</a>
+                        }
+                    }
+            </td>
+        </tr>
+}
+    </tbody>
+</table>
